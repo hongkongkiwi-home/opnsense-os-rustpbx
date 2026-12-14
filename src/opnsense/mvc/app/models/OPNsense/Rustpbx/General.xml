@@ -2,12 +2,13 @@
 <model>
     <mount>//OPNsense/rustpbx/general</mount>
     <description>RustPBX configuration</description>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
     <items>
         <enabled type="BooleanField">
             <Default>0</Default>
             <Required>Y</Required>
         </enabled>
+        <!-- Platform -->
         <http_addr type="TextField">
             <Default>0.0.0.0:8080</Default>
             <Required>Y</Required>
@@ -27,6 +28,7 @@
             <Default>sqlite:///var/db/rustpbx/rustpbx.sqlite3</Default>
             <Required>Y</Required>
         </database_url>
+        <!-- SIP transports -->
         <proxy_addr type="TextField">
             <Default>0.0.0.0</Default>
             <Required>Y</Required>
@@ -34,15 +36,30 @@
         <udp_port type="IntegerField">
             <Default>5060</Default>
             <Required>Y</Required>
-            <MinimumValue>1</MinimumValue>
+            <MinimumValue>0</MinimumValue>
             <MaximumValue>65535</MaximumValue>
         </udp_port>
-        <registrar_expires type="IntegerField">
-            <Default>300</Default>
+        <tcp_port type="IntegerField">
+            <Default>0</Default>
             <Required>Y</Required>
-            <MinimumValue>30</MinimumValue>
-            <MaximumValue>86400</MaximumValue>
-        </registrar_expires>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>65535</MaximumValue>
+        </tcp_port>
+        <tls_port type="IntegerField">
+            <Default>0</Default>
+            <Required>Y</Required>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>65535</MaximumValue>
+        </tls_port>
+        <ssl_certificate type="TextField"/>
+        <ssl_private_key type="TextField"/>
+        <ws_port type="IntegerField">
+            <Default>0</Default>
+            <Required>Y</Required>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>65535</MaximumValue>
+        </ws_port>
+        <!-- NAT / media -->
         <external_ip type="TextField"/>
         <rtp_start_port type="IntegerField">
             <Default>12000</Default>
@@ -56,5 +73,53 @@
             <MinimumValue>1024</MinimumValue>
             <MaximumValue>65535</MaximumValue>
         </rtp_end_port>
+        <webrtc_start_port type="IntegerField">
+            <Default>30000</Default>
+            <Required>Y</Required>
+            <MinimumValue>1024</MinimumValue>
+            <MaximumValue>65535</MaximumValue>
+        </webrtc_start_port>
+        <webrtc_end_port type="IntegerField">
+            <Default>40000</Default>
+            <Required>Y</Required>
+            <MinimumValue>1024</MinimumValue>
+            <MaximumValue>65535</MaximumValue>
+        </webrtc_end_port>
+        <!-- Console / AMI -->
+        <console_allow_registration type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </console_allow_registration>
+        <console_secure_cookie type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </console_secure_cookie>
+        <console_session_secret type="TextField"/>
+        <ami_allows type="CSVListField">
+            <Default>127.0.0.1</Default>
+            <Required>Y</Required>
+        </ami_allows>
+        <!-- Anti-scan -->
+        <ua_block_scanners type="BooleanField">
+            <Default>1</Default>
+            <Required>Y</Required>
+        </ua_block_scanners>
+        <!-- Recording -->
+        <recording_enabled type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </recording_enabled>
+        <recording_auto_start type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </recording_auto_start>
+        <recording_path type="TextField">
+            <Default>/var/db/rustpbx/recordings</Default>
+            <Required>Y</Required>
+        </recording_path>
+        <recording_directions type="CSVListField">
+            <Default>inbound,outbound,internal</Default>
+            <Required>Y</Required>
+        </recording_directions>
     </items>
 </model>

@@ -9,7 +9,19 @@
         <id>general.http_addr</id>
         <label>HTTP console listen address</label>
         <type>text</type>
-        <help>Address and port for the RustPBX web console, Realtime WebSocket Interface and AMI. Default 0.0.0.0:8080. Restrict access to this port with firewall rules; do not expose it to the WAN.</help>
+        <help>Address and port for the RustPBX web console, Realtime WebSocket Interface and AMI. Default 0.0.0.0:8080. Restrict access with firewall rules; do not expose this port to the WAN.</help>
+    </field>
+    <field>
+        <id>general.log_level</id>
+        <label>Log level</label>
+        <type>dropdown</type>
+        <help>Verbosity for /var/log/rustpbx/rustpbx.log.</help>
+    </field>
+    <field>
+        <id>general.database_url</id>
+        <label>Database URL</label>
+        <type>text</type>
+        <help>SQLite by default. Also supports postgres:// or mysql:// URLs.</help>
     </field>
     <field>
         <id>general.proxy_addr</id>
@@ -24,10 +36,34 @@
         <help>UDP port for SIP signalling, default 5060.</help>
     </field>
     <field>
-        <id>general.registrar_expires</id>
-        <label>Registration expiry (seconds)</label>
+        <id>general.tcp_port</id>
+        <label>SIP TCP port</label>
         <type>number</type>
-        <help>Default lifetime granted to registered clients, in seconds.</help>
+        <help>SIP over TCP. Set 0 to disable.</help>
+    </field>
+    <field>
+        <id>general.tls_port</id>
+        <label>SIP TLS port (SIPS)</label>
+        <type>number</type>
+        <help>Encrypted SIP. Set 0 to disable. Requires the certificate paths below.</help>
+    </field>
+    <field>
+        <id>general.ssl_certificate</id>
+        <label>TLS certificate</label>
+        <type>text</type>
+        <help>PEM fullchain path used by the SIP TLS (and console HTTPS if configured), e.g. /usr/local/etc/rustpbx/certs/fullchain.pem.</help>
+    </field>
+    <field>
+        <id>general.ssl_private_key</id>
+        <label>TLS private key</label>
+        <type>text</type>
+        <help>PEM private key path, e.g. /usr/local/etc/rustpbx/certs/privkey.pem.</help>
+    </field>
+    <field>
+        <id>general.ws_port</id>
+        <label>WebRTC WebSocket port</label>
+        <type>number</type>
+        <help>SIP over WebSocket for browser/WebRTC clients. Set 0 to disable.</help>
     </field>
     <field>
         <id>general.external_ip</id>
@@ -45,18 +81,67 @@
         <id>general.rtp_end_port</id>
         <label>RTP port range end</label>
         <type>number</type>
-        <help>Last port of the RTP relay range.</help>
     </field>
     <field>
-        <id>general.database_url</id>
-        <label>Database URL</label>
+        <id>general.webrtc_start_port</id>
+        <label>WebRTC port range start</label>
+        <type>number</type>
+    </field>
+    <field>
+        <id>general.webrtc_end_port</id>
+        <label>WebRTC port range end</label>
+        <type>number</type>
+    </field>
+    <field>
+        <id>general.ua_block_scanners</id>
+        <label>Block scanner User-Agents</label>
+        <type>checkbox</type>
+        <help>Reject well-known SIP scanner/hacking tools (sipvicious, sipsak, sipcli, ...). Strongly recommended.</help>
+    </field>
+    <field>
+        <id>general.ami_allows</id>
+        <label>AMI allowed networks</label>
         <type>text</type>
-        <help>SQLite by default. Also supports postgres:// or mysql:// URLs.</help>
+        <help>Comma-separated IPs/networks allowed to call the Asterisk Manager Interface on the HTTP port.</help>
     </field>
     <field>
-        <id>general.log_level</id>
-        <label>Log level</label>
-        <type>dropdown</type>
-        <help>Verbosity for /var/log/rustpbx/rustpbx.log.</help>
+        <id>general.console_allow_registration</id>
+        <label>Allow console sign-up</label>
+        <type>checkbox</type>
+        <help>Allow visitors to create console accounts. Keep off.</help>
+    </field>
+    <field>
+        <id>general.console_secure_cookie</id>
+        <label>Console secure cookie</label>
+        <type>checkbox</type>
+        <help>Set the Secure attribute on console cookies. Enable only when the console is served over HTTPS.</help>
+    </field>
+    <field>
+        <id>general.console_session_secret</id>
+        <label>Console session secret</label>
+        <type>text</type>
+        <help>Random secret stabilising console sessions across restarts. Generate with: openssl rand -hex 32. Leave empty for an ephemeral secret.</help>
+    </field>
+    <field>
+        <id>general.recording_enabled</id>
+        <label>Call recording</label>
+        <type>checkbox</type>
+        <help>Record calls to WAV files. Check your jurisdiction's consent rules before enabling.</help>
+    </field>
+    <field>
+        <id>general.recording_auto_start</id>
+        <label>Auto-start recording on answer</label>
+        <type>checkbox</type>
+    </field>
+    <field>
+        <id>general.recording_path</id>
+        <label>Recording directory</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>general.recording_directions</id>
+        <label>Recorded call directions</label>
+        <type>text</type>
+        <help>Comma-separated: inbound,outbound,internal.</help>
     </field>
 </form>

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<model>
+    <mount>//OPNsense/rustpbx/routes</mount>
+    <description>RustPBX call routes</description>
+    <version>0.2.0</version>
+    <items>
+        <routes type="ArrayField">
+            <route type="ArrayField">
+                <enabled type="BooleanField">
+                    <Default>1</Default>
+                    <Required>Y</Required>
+                </enabled>
+                <name type="TextField">
+                    <Required>Y</Required>
+                </name>
+                <priority type="IntegerField">
+                    <Default>10</Default>
+                    <Required>Y</Required>
+                    <MinimumValue>0</MinimumValue>
+                    <MaximumValue>100000</MaximumValue>
+                </priority>
+                <match_pattern type="TextField">
+                    <Required>Y</Required>
+                </match_pattern>
+                <dest_trunk type="TextField">
+                    <Required>Y</Required>
+                </dest_trunk>
+                <select type="OptionField">
+                    <Default>sequential</Default>
+                    <Required>Y</Required>
+                    <OptionValues>
+                        <sequential value="sequential">sequential</sequential>
+                        <hash value="hash">hash</hash>
+                    </OptionValues>
+                </select>
+            </route>
+        </routes>
+    </items>
+</model>

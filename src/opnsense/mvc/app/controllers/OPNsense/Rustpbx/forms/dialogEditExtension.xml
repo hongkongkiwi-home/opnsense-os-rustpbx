@@ -1,0 +1,24 @@
+<form>
+    <field>
+        <id>extension.enabled</id>
+        <label>Enabled</label>
+        <type>checkbox</type>
+    </field>
+    <field>
+        <id>extension.username</id>
+        <label>Username</label>
+        <type>text</type>
+        <help>SIP username clients register with, e.g. 1001.</help>
+    </field>
+    <field>
+        <id>extension.password</id>
+        <label>Password</label>
+        <type>text</type>
+        <help>SIP digest password. Use a strong one - scanners try common credentials around the clock.</help>
+    </field>
+    <field>
+        <id>extension.display_name</id>
+        <label>Display name</label>
+        <type>text</type>
+    </field>
+</form>

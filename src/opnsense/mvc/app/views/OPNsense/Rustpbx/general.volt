@@ -1,5 +1,4 @@
 {#
- # OPNsense® is Copyright © 2026 by Deciso B.V.
  # Copyright (C) 2026 hongkongkiwi <andy@hongkongkiwi.com>
  # All rights reserved.
  #
@@ -27,6 +26,9 @@
 
 <ul class="nav nav-tabs" data-tabs="tabs" id="maintabs">
     <li class="active"><a data-toggle="tab" href="#general">{{ lang._('General') }}</a></li>
+    <li><a data-toggle="tab" href="#extensions">{{ lang._('Extensions') }}</a></li>
+    <li><a data-toggle="tab" href="#trunks">{{ lang._('Trunks') }}</a></li>
+    <li><a data-toggle="tab" href="#routes">{{ lang._('Routes') }}</a></li>
     <li><a data-toggle="tab" href="#logs">{{ lang._('Log') }}</a></li>
 </ul>
 
@@ -44,6 +46,73 @@
             </div>
         </div>
     </div>
+
+    <div id="extensions" class="tab-pane fade in">
+        <div class="col-md-12">
+            <table id="grid-extensions" class="table table-condensed" data-editDialog="dialogEditExtension">
+                <thead>
+                    <tr>
+                        <th data-column-id="enabled" data-formatter="rowtoggle" data-sortable="false">{{ lang._('Enabled') }}</th>
+                        <th data-column-id="username" data-type="string">{{ lang._('Username') }}</th>
+                        <th data-column-id="display_name" data-type="string">{{ lang._('Display name') }}</th>
+                        <th data-column-id="uuid" data-type="string" data-identifier="true" data-visible="false">{{ lang._('ID') }}</th>
+                        <th data-column-id="commands" data-formatter="commands" data-sortable="false">{{ lang._('Commands') }}</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="col-md-12">
+                <hr />
+                {{ lang._('After adding or changing extensions, press Apply on the General tab to reload the service.') }}
+            </div>
+        </div>
+    </div>
+
+    <div id="trunks" class="tab-pane fade in">
+        <div class="col-md-12">
+            <table id="grid-trunks" class="table table-condensed" data-editDialog="dialogEditTrunk">
+                <thead>
+                    <tr>
+                        <th data-column-id="enabled" data-formatter="rowtoggle" data-sortable="false">{{ lang._('Enabled') }}</th>
+                        <th data-column-id="name" data-type="string">{{ lang._('Name') }}</th>
+                        <th data-column-id="dest" data-type="string">{{ lang._('Destination') }}</th>
+                        <th data-column-id="direction" data-type="string">{{ lang._('Direction') }}</th>
+                        <th data-column-id="uuid" data-type="string" data-identifier="true" data-visible="false">{{ lang._('ID') }}</th>
+                        <th data-column-id="commands" data-formatter="commands" data-sortable="false">{{ lang._('Commands') }}</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="col-md-12">
+                <hr />
+                {{ lang._('After adding or changing trunks, press Apply on the General tab to reload the service.') }}
+            </div>
+        </div>
+    </div>
+
+    <div id="routes" class="tab-pane fade in">
+        <div class="col-md-12">
+            <table id="grid-routes" class="table table-condensed" data-editDialog="dialogEditRoute">
+                <thead>
+                    <tr>
+                        <th data-column-id="enabled" data-formatter="rowtoggle" data-sortable="false">{{ lang._('Enabled') }}</th>
+                        <th data-column-id="name" data-type="string">{{ lang._('Name') }}</th>
+                        <th data-column-id="priority" data-type="number">{{ lang._('Priority') }}</th>
+                        <th data-column-id="match_pattern" data-type="string">{{ lang._('Match') }}</th>
+                        <th data-column-id="dest_trunk" data-type="string">{{ lang._('Trunk') }}</th>
+                        <th data-column-id="uuid" data-type="string" data-identifier="true" data-visible="false">{{ lang._('ID') }}</th>
+                        <th data-column-id="commands" data-formatter="commands" data-sortable="false">{{ lang._('Commands') }}</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="col-md-12">
+                <hr />
+                {{ lang._('Routes forward calls matching the pattern to a trunk. Lower priority numbers match first. Press Apply on the General tab to reload the service.') }}
+            </div>
+        </div>
+    </div>
+
     <div id="logs" class="tab-pane fade in">
         <div class="col-md-12">
             <button class="btn btn-default" id="refreshLogAct" type="button"><b><i class="fa fa-refresh fa-fw"></i> {{ lang._('Refresh log') }}</b></button>
@@ -52,6 +121,10 @@
         </div>
     </div>
 </div>
+
+{{ partial("layout_partials/base_dialog",['fields':formDialogEditExtension,'id':'dialogEditExtension','label':lang._('Edit Extension')])}}
+{{ partial("layout_partials/base_dialog",['fields':formDialogEditTrunk,'id':'dialogEditTrunk','label':lang._('Edit Trunk')])}}
+{{ partial("layout_partials/base_dialog",['fields':formDialogEditRoute,'id':'dialogEditRoute','label':lang._('Edit Route')])}}
 
 <script>
     'use strict';
@@ -84,6 +157,33 @@
             $('.selectpicker').selectpicker();
         });
         refreshRustpbxStatus();
+
+        $('#grid-extensions').UIBootgrid({
+            search:'/api/rustpbx/extensions/search/',
+            get:'/api/rustpbx/extensions/get/',
+            set:'/api/rustpbx/extensions/set/',
+            add:'/api/rustpbx/extensions/add/',
+            del:'/api/rustpbx/extensions/del/',
+            toggle:'/api/rustpbx/extensions/toggle/'
+        });
+
+        $('#grid-trunks').UIBootgrid({
+            search:'/api/rustpbx/trunks/search/',
+            get:'/api/rustpbx/trunks/get/',
+            set:'/api/rustpbx/trunks/set/',
+            add:'/api/rustpbx/trunks/add/',
+            del:'/api/rustpbx/trunks/del/',
+            toggle:'/api/rustpbx/trunks/toggle/'
+        });
+
+        $('#grid-routes').UIBootgrid({
+            search:'/api/rustpbx/routes/search/',
+            get:'/api/rustpbx/routes/get/',
+            set:'/api/rustpbx/routes/set/',
+            add:'/api/rustpbx/routes/add/',
+            del:'/api/rustpbx/routes/del/',
+            toggle:'/api/rustpbx/routes/toggle/'
+        });
 
         // save settings and reconfigure the service
         $('#applyAct').click(function() {

@@ -1,0 +1,36 @@
+<form>
+    <field>
+        <id>route.enabled</id>
+        <label>Enabled</label>
+        <type>checkbox</type>
+    </field>
+    <field>
+        <id>route.name</id>
+        <label>Name</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>route.priority</id>
+        <label>Priority</label>
+        <type>number</type>
+        <help>Lower numbers are matched first.</help>
+    </field>
+    <field>
+        <id>route.match_pattern</id>
+        <label>Match pattern</label>
+        <type>text</type>
+        <help>Regex matched against the dialled number (to.user), e.g. ^1[2-9][0-9]{9}$.</help>
+    </field>
+    <field>
+        <id>route.dest_trunk</id>
+        <label>Destination trunk</label>
+        <type>text</type>
+        <help>Name of a configured trunk.</help>
+    </field>
+    <field>
+        <id>route.select</id>
+        <label>Selection</label>
+        <type>dropdown</type>
+        <help>How to pick among trunks when routing forwards to a group.</help>
+    </field>
+</form>

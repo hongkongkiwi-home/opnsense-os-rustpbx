@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<model>
+    <mount>//OPNsense/rustpbx/extensions</mount>
+    <description>RustPBX extensions (SIP users)</description>
+    <version>0.2.0</version>
+    <items>
+        <extensions type="ArrayField">
+            <extension type="ArrayField">
+                <enabled type="BooleanField">
+                    <Default>1</Default>
+                    <Required>Y</Required>
+                </enabled>
+                <username type="TextField">
+                    <Required>Y</Required>
+                    <Mask>/^[A-Za-z0-9_.\-]{1,64}$/</Mask>
+                    <ValidationMessage>Use 1-64 letters, digits, dots, dashes or underscores.</ValidationMessage>
+                </username>
+                <password type="TextField">
+                    <Required>Y</Required>
+                    <MinLength>4</MinLength>
+                    <Mask>/^[^"\\\r\n]{4,128}$/</Mask>
+                    <ValidationMessage>4-128 characters; double quotes and backslashes are not allowed.</ValidationMessage>
+                </password>
+                <display_name type="TextField"/>
+            </extension>
+        </extensions>
+    </items>
+</model>

@@ -18,14 +18,14 @@ load_rc_config $name
 command=/usr/local/bin/rustpbx
 pidfile=/var/run/rustpbx.pid
 
-required_files=${rustpbx_conf}
-
 start_precmd=rustpbx_start_precmd
 rustpbx_start_precmd()
 {
     install -d -m 0755 /var/db/rustpbx
+    install -d -m 0755 /var/db/rustpbx/recordings
     install -d -m 0755 /var/log/rustpbx
     install -d -m 0755 /usr/local/etc/rustpbx
+    [ -f ${rustpbx_conf} ] && chmod 600 ${rustpbx_conf}
 }
 
 # rustpbx runs in the foreground; detach with daemon(8) and record

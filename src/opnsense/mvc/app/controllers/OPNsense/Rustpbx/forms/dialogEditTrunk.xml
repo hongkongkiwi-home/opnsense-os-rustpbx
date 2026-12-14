@@ -1,0 +1,51 @@
+<form>
+    <field>
+        <id>trunk.enabled</id>
+        <label>Enabled</label>
+        <type>checkbox</type>
+    </field>
+    <field>
+        <id>trunk.name</id>
+        <label>Name</label>
+        <type>text</type>
+        <help>Unique trunk name referenced by routes.</help>
+    </field>
+    <field>
+        <id>trunk.dest</id>
+        <label>Destination</label>
+        <type>text</type>
+        <help>SIP URI of the provider, e.g. sip:sip.provider.com:5060.</help>
+    </field>
+    <field>
+        <id>trunk.backup_dest</id>
+        <label>Backup destination</label>
+        <type>text</type>
+        <help>Optional failover SIP URI.</help>
+    </field>
+    <field>
+        <id>trunk.username</id>
+        <label>Auth username</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>trunk.password</id>
+        <label>Auth password</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>trunk.max_calls</id>
+        <label>Max concurrent calls</label>
+        <type>number</type>
+    </field>
+    <field>
+        <id>trunk.direction</id>
+        <label>Direction</label>
+        <type>dropdown</type>
+    </field>
+    <field>
+        <id>trunk.inbound_hosts</id>
+        <label>Inbound hosts</label>
+        <type>text</type>
+        <help>Comma-separated provider IPs allowed to send inbound calls, e.g. 203.0.113.50,203.0.113.51.</help>
+    </field>
+</form>

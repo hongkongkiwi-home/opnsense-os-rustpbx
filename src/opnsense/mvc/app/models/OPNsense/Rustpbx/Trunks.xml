@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<model>
+    <mount>//OPNsense/rustpbx/trunks</mount>
+    <description>RustPBX SIP trunks</description>
+    <version>0.2.0</version>
+    <items>
+        <trunks type="ArrayField">
+            <trunk type="ArrayField">
+                <enabled type="BooleanField">
+                    <Default>1</Default>
+                    <Required>Y</Required>
+                </enabled>
+                <name type="TextField">
+                    <Required>Y</Required>
+                    <Mask>/^[A-Za-z0-9_\-]{1,64}$/</Mask>
+                    <ValidationMessage>Use 1-64 letters, digits, dashes or underscores.</ValidationMessage>
+                </name>
+                <dest type="TextField">
+                    <Required>Y</Required>
+                    <Mask>/^sip:[A-Za-z0-9_.:\[\]]+(:[0-9]{1,5})?$/</Mask>
+                    <ValidationMessage>Use a SIP URI like sip:sip.provider.com:5060.</ValidationMessage>
+                </dest>
+                <backup_dest type="TextField"/>
+                <username type="TextField"/>
+                <password type="TextField">
+                    <Mask>/^[^"\\\r\n]{0,128}$/</Mask>
+                    <ValidationMessage>Double quotes and backslashes are not allowed.</ValidationMessage>
+                </password>
+                <max_calls type="IntegerField">
+                    <Default>50</Default>
+                    <Required>Y</Required>
+                    <MinimumValue>1</MinimumValue>
+                    <MaximumValue>100000</MaximumValue>
+                </max_calls>
+                <direction type="OptionField">
+                    <Default>bidirectional</Default>
+                    <Required>Y</Required>
+                    <OptionValues>
+                        <inbound value="inbound">inbound</inbound>
+                        <outbound value="outbound">outbound</outbound>
+                        <bidirectional value="bidirectional">bidirectional</bidirectional>
+                    </OptionValues>
+                </direction>
+                <inbound_hosts type="CSVListField"/>
+            </trunk>
+        </trunks>
+    </items>
+</model>
