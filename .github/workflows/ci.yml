@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # fetch the branch ref: fetch-by-SHA fails on this repo's runners
+          ref: refs/heads/main
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
@@ -30,6 +33,8 @@ jobs:
     needs: lint
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
       - name: Build os-rustpbx package on FreeBSD
         uses: vmactions/freebsd-vm@v1
         with:
@@ -55,6 +60,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: lint
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
       - name: Build rustpbx for FreeBSD
         uses: vmactions/freebsd-vm@v1
         with:
