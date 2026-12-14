@@ -12,11 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: PHP syntax check
-        uses: php-actions/php@v1
+      - uses: shivammathur/setup-php@v2
         with:
-          version: 8.2
-          command: find src -name '*.php' -print0 | xargs -0 -n1 php -l
+          php-version: '8.2'
+      - name: PHP syntax check
+        run: find src -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: XML well-formedness
         run: |
           for f in $(find src -name '*.xml'); do xmllint --noout "$f"; done
