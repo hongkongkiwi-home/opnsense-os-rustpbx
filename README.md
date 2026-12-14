@@ -105,11 +105,15 @@ on `v*` tags.
 - [x] TLS/SIPS, TCP, WebSocket ports + cert wiring
 - [x] Extensions, trunks and routes grids in the GUI
 - [x] Recording, console and AMI options
+- [x] Plugin-generated firewall rules (tagged `os-rustpbx:`, pruned when disabled)
+- [x] Dedicated non-root `_rustpbx` daemon account
+- [x] Active-calls view (AMI `/calls` over localhost)
 - [x] FreeBSD CI (package + binary) with release artifacts
-- [ ] Live registration table (RustPBX console API / AMI query)
-- [ ] Plugin-generated firewall rules
-- [ ] FreeBSD port for `rustpbx` (`PLUGIN_DEPENDS=rustpbx`) so no manual step remains
-- [ ] Run daemon as a dedicated (non-root) user
+- [ ] Live registration table — needs a public listing endpoint in RustPBX
+      (today only trunk registrations are exposed via AMI); tracked upstream
+- [ ] FreeBSD port for `rustpbx` (needs crate list generated on FreeBSD);
+      until then releases carry a prebuilt `rustpbx-freebsd14-amd64` binary
+      and `install-binary.sh` wires it up in one step
 - [ ] Upstream PR to opnsense/plugins
 
 ## License
