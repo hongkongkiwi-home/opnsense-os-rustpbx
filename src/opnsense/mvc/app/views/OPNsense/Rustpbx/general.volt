@@ -24,6 +24,15 @@
  # POSSIBILITY OF SUCH DAMAGE.
  #}
 
+<div class="alert alert-danger hidden" id="warnBanner" role="alert"></div>
+
+<div class="alert alert-info hidden" id="connInfo" role="alert" style="margin-bottom: 10px;">
+    <strong>{{ lang._('Connect a client') }}</strong>
+    <span id="connSip" style="margin-left: 8px;"></span>
+    <span style="margin-left: 8px;">{{ lang._('Console:') }} <code id="connConsole"></code></span>
+    <span class="help-block" style="margin-bottom: 0;">{{ lang._('Use these details in Linphone or any SIP client (username/password from the Extensions tab).') }}</span>
+</div>
+
 <ul class="nav nav-tabs" data-tabs="tabs" id="maintabs">
     <li class="active"><a data-toggle="tab" href="#general">{{ lang._('General') }}</a></li>
     <li><a data-toggle="tab" href="#extensions">{{ lang._('Extensions') }}</a></li>
@@ -153,6 +162,71 @@
         } else {
             $('#statusLabel').text('{{ lang._('Unknown') }}');
         }
+
+        // prominent banner for states that need action
+        if (status === 'binary-missing') {
+            $('#warnBanner').removeClass('hidden').html(
+                '{{ lang._('The rustpbx binary is not installed. Download it with:') }} <code>fetch -o - https://raw.githubusercontent.com/hongkongkiwi-home/opnsense-os-rustpbx/main/install-binary.sh | sh -</code>'
+            );
+        } else {
+            $('#warnBanner').addClass('hidden');
+        }
+    }
+
+    function showRustpbxWarning(message)
+    {
+        $('#warnBanner').removeClass('hidden').html('<strong>{{ lang._('Configuration invalid, service left stopped:') }}</strong><pre style="margin-top: 8px;">' + $('<div>').text(message).html() + '</pre>');
+    }
+
+    function updateConnInfo(data)
+    {
+        try {
+            var g = data['frm_general_settings'].general;
+            var host = '{{ hostname }}' || window.location.hostname;
+            var transport = null;
+            if (parseInt(g['udp-port'], 10) > 0) {
+                transport = 'UDP :' + g['udp-port'];
+            } else if (parseInt(g['tcp-port'], 10) > 0) {
+                transport = 'TCP :' + g['tcp-port'];
+            } else if (parseInt(g['tls-port'], 10) > 0) {
+                transport = 'TLS :' + g['tls-port'];
+            } else if (parseInt(g['ws-port'], 10) > 0) {
+                transport = 'WebSocket :' + g['ws-port'];
+            }
+            if (transport) {
+                $('#connSip').html('{{ lang._('SIP server') }} <code>' + host + '</code> (' + transport + ')');
+                $('#connConsole').html('<a href="http://' + host + ':' + (g['http-addr'] || '8080').split(':').pop() + '/console/">http://' + host + ':' + (g['http-addr'] || '8080').split(':').pop() + '/console/</a>');
+                $('#connInfo').removeClass('hidden');
+            }
+        } catch (e) { /* form data not ready */ }
+    }
+
+    function renderCalls(text)
+    {
+        var el = $("#callscmd");
+        try {
+            var data = JSON.parse(text);
+            var rows = Array.isArray(data) ? data : (data.calls || data.dialogs || []);
+            if (rows.length && typeof rows[0] === 'object') {
+                var cols = Object.keys(rows[0]);
+                var html = '<table class="table table-condensed"><thead><tr>';
+                cols.forEach(function(c){ html += '<th>' + c + '</th>'; });
+                html += '</tr></thead><tbody>';
+                rows.forEach(function(r) {
+                    html += '<tr>' + cols.map(function(c) {
+                        var v = (typeof r[c] === 'object') ? JSON.stringify(r[c]) : r[c];
+                        return '<td>' + $('<div>').text(String(v)).html() + '</td>';
+                    }).join('') + '</tr>';
+                });
+                html += '</tbody></table>';
+                el.html(html);
+                return;
+            }
+            el.html('<em>{{ lang._('No active calls') }}</em>');
+            return;
+        } catch (e) {
+            el.text(text);
+        }
     }
 
     function refreshRustpbxStatus()
@@ -167,6 +241,7 @@
         mapDataToFormUI(data_get_map).done(function(data){
             formatTokenizersUI();
             $('.selectpicker').selectpicker();
+            updateConnInfo(data);
         });
         refreshRustpbxStatus();
         ajaxCall(url="/api/rustpbx/service/showversion", sendData={}, callback=function(data,status) {
@@ -205,7 +280,7 @@
             saveFormToEndpoint(url="/api/rustpbx/general/set", formid='frm_general_settings',callback_ok=function(){
                 ajaxCall(url="/api/rustpbx/service/reconfigure", sendData={}, callback=function(data,status) {
                     if (data['status'] === 'config-invalid') {
-                        alert('{{ lang._('Configuration invalid, service left stopped:') }}\n' + (data['response'] || ''));
+                        showRustpbxWarning(data['response'] || '');
                     }
                     refreshRustpbxStatus();
                 });
@@ -238,7 +313,7 @@
 
         $('#refreshCallsAct').click(function() {
             ajaxCall(url="/api/rustpbx/service/showcalls", sendData={}, callback=function(data,status) {
-                $("#callscmd").text(data['response']);
+                renderCalls(data['response'] || '');
             });
         });
     });

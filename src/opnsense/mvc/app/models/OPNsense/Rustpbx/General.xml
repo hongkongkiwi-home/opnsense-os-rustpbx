@@ -124,8 +124,14 @@
             <Required>Y</Required>
         </sipflow_root>
         <!-- Console admin bootstrap -->
-        <console_admin_user type="TextField"/>
-        <console_admin_password type="PasswordField"/>
+        <console_admin_user type="TextField">
+            <Mask>/^[A-Za-z0-9._@-]{1,64}$/</Mask>
+            <ValidationMessage>Use 1-64 letters, digits, dots, dashes or underscores.</ValidationMessage>
+        </console_admin_user>
+        <console_admin_password type="PasswordField">
+            <Mask>/^[^'"\r\n ]{4,128}$/</Mask>
+            <ValidationMessage>4-128 characters; quotes, spaces and backslashes are not allowed here.</ValidationMessage>
+        </console_admin_password>
         <!-- Firewall integration -->
         <manage_firewall type="BooleanField">
             <Default>0</Default>

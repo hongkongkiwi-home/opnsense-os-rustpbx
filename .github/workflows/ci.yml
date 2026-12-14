@@ -76,9 +76,13 @@ jobs:
           prepare: |
             pkg install -y rust git
           run: |
+            # cargo linking OOMs the default VM; add swap and limit parallelism
+            dd if=/dev/zero of=/usr/swap0 bs=1m count=6144 || true
+            chmod 0600 /usr/swap0 || true
+            swapon /usr/swap0 || true
             git clone --depth 1 --branch 0.5.2 --recurse-submodules https://github.com/restsend/rustpbx /tmp/rustpbx
             cd /tmp/rustpbx
-            cargo build --release
+            cargo build --release -j 2
             mkdir -p "$GITHUB_WORKSPACE/artifacts"
             cp target/release/rustpbx "$GITHUB_WORKSPACE/artifacts/rustpbx-freebsd14-amd64"
             sha256 -r "$GITHUB_WORKSPACE/artifacts/rustpbx-freebsd14-amd64" > "$GITHUB_WORKSPACE/artifacts/rustpbx-freebsd14-amd64.sha256"

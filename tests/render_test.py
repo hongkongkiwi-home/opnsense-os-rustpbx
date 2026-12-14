@@ -153,6 +153,7 @@ assert "ua_white_list" not in c4["proxy"]
 assert c4["sipflow"]["root"] == "/var/db/rustpbx/sipflow" and c4["sipflow"]["engine"] == "sqlite"
 assert c4["proxy"]["user_backends"][0]["users"][0] == {
     "username": "1001", "password": "s3cret!", "display_name": "Alice"}
+assert c4["graceful_shutdown"]["drain_timeout_secs"] == 15
 print("[security-extras] assertions passed")
 
 # rc.conf.d rendering

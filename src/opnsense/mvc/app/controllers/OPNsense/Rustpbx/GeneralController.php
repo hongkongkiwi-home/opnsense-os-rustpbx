@@ -36,6 +36,10 @@ class GeneralController extends \OPNsense\Base\IndexController
         $this->view->formDialogEditExtension = $this->getForm("dialogEditExtension");
         $this->view->formDialogEditTrunk = $this->getForm("dialogEditTrunk");
         $this->view->formDialogEditRoute = $this->getForm("dialogEditRoute");
+        // hostname for the client connection hint panel
+        $host = (string)\OPNsense\Core\Config::getInstance()->object()->system->hostname;
+        $domain = (string)\OPNsense\Core\Config::getInstance()->object()->system->domain;
+        $this->view->hostname = $host . ($domain !== '' ? '.' . $domain : '');
         $this->view->pick('OPNsense/Rustpbx/general');
     }
 }

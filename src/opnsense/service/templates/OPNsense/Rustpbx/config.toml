@@ -145,3 +145,7 @@ session_secret = "{{ OPNsense.rustpbx.general.console_session_secret }}"
 
 [ami]
 allows = ["{{ OPNsense.rustpbx.general.ami_allows.replace(',', '", "') }}"]
+
+# keep Apply/restart snappy: bound the drain wait, then force exit
+[graceful_shutdown]
+drain_timeout_secs = 15

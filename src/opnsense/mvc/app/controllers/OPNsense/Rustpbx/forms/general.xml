@@ -6,6 +6,10 @@
         <help>Start the RustPBX service. The daemon runs as /usr/local/bin/rustpbx with the generated config.</help>
     </field>
     <field>
+        <type>header</type>
+        <label>Platform</label>
+    </field>
+    <field>
         <id>general.http_addr</id>
         <label>HTTP console listen address</label>
         <type>text</type>
@@ -22,6 +26,10 @@
         <label>Database URL</label>
         <type>text</type>
         <help>SQLite by default. Also supports postgres:// or mysql:// URLs.</help>
+    </field>
+    <field>
+        <type>header</type>
+        <label>SIP transports</label>
     </field>
     <field>
         <id>general.proxy_addr</id>
@@ -66,6 +74,10 @@
         <help>SIP over WebSocket for browser/WebRTC clients. Set 0 to disable.</help>
     </field>
     <field>
+        <type>header</type>
+        <label>NAT, media &amp; capture</label>
+    </field>
+    <field>
         <id>general.external_ip</id>
         <label>External IP (NAT)</label>
         <type>text</type>
@@ -93,16 +105,25 @@
         <type>number</type>
     </field>
     <field>
-        <id>general.ua_block_scanners</id>
-        <label>Block scanner User-Agents</label>
+        <id>general.comfort_noise</id>
+        <label>Comfort noise</label>
         <type>checkbox</type>
-        <help>Reject well-known SIP scanner/hacking tools (sipvicious, sipsak, sipcli, ...). Strongly recommended.</help>
+        <help>Emit comfort noise instead of digital silence on silent legs.</help>
     </field>
     <field>
-        <id>general.ami_allows</id>
-        <label>AMI allowed networks</label>
+        <id>general.sipflow_enabled</id>
+        <label>SIP signaling capture</label>
+        <type>checkbox</type>
+        <help>Record full SIP signaling flows (viewable in the RustPBX console) to disk.</help>
+    </field>
+    <field>
+        <id>general.sipflow_root</id>
+        <label>Signaling capture directory</label>
         <type>text</type>
-        <help>Comma-separated IPs/networks allowed to call the Asterisk Manager Interface on the HTTP port.</help>
+    </field>
+    <field>
+        <type>header</type>
+        <label>Security &amp; console</label>
     </field>
     <field>
         <id>general.ua_block_scanners</id>
@@ -135,45 +156,10 @@
         <help>Comma-separated CIDR list. When set, only these networks may send SIP requests, e.g. 192.168.1.0/24,10.0.0.0/8.</help>
     </field>
     <field>
-        <id>general.comfort_noise</id>
-        <label>Comfort noise</label>
-        <type>checkbox</type>
-        <help>Emit comfort noise instead of digital silence on silent legs.</help>
-    </field>
-    <field>
-        <id>general.sipflow_enabled</id>
-        <label>SIP signaling capture</label>
-        <type>checkbox</type>
-        <help>Record full SIP signaling flows (viewable in the RustPBX console) to disk.</help>
-    </field>
-    <field>
-        <id>general.sipflow_root</id>
-        <label>Signaling capture directory</label>
+        <id>general.ami_allows</id>
+        <label>AMI allowed networks</label>
         <type>text</type>
-    </field>
-    <field>
-        <id>general.console_admin_user</id>
-        <label>Console admin username</label>
-        <type>text</type>
-        <help>Create or reset the RustPBX web console administrator on Apply. Leave empty to keep the current account.</help>
-    </field>
-    <field>
-        <id>general.console_admin_password</id>
-        <label>Console admin password</label>
-        <type>password</type>
-        <help>Used together with the admin username above. Stored in the firewall config; both fields are required to create or reset the account.</help>
-    </field>
-    <field>
-        <id>general.manage_firewall</id>
-        <label>Manage firewall rules</label>
-        <type>checkbox</type>
-        <help>Automatically add pass rules for the enabled SIP ports and media ranges on Apply. Rules are tagged "os-rustpbx:" and stay editable under Firewall - Rules. Turning this off removes the tagged rules again.</help>
-    </field>
-    <field>
-        <id>general.fw_interface</id>
-        <label>Firewall interface</label>
-        <type>dropdown</type>
-        <help>Interface the generated pass rules apply to.</help>
+        <help>Comma-separated IPs/networks allowed to call the Asterisk Manager Interface on the HTTP port.</help>
     </field>
     <field>
         <id>general.console_allow_registration</id>
@@ -192,6 +178,22 @@
         <label>Console session secret</label>
         <type>text</type>
         <help>Random secret stabilising console sessions across restarts. Generate with: openssl rand -hex 32. Leave empty for an ephemeral secret.</help>
+    </field>
+    <field>
+        <id>general.console_admin_user</id>
+        <label>Console admin username</label>
+        <type>text</type>
+        <help>Create or reset the RustPBX web console administrator on Apply. Leave empty to keep the current account.</help>
+    </field>
+    <field>
+        <id>general.console_admin_password</id>
+        <label>Console admin password</label>
+        <type>password</type>
+        <help>Used together with the admin username above. Stored in the firewall config; both fields are required to create or reset the account.</help>
+    </field>
+    <field>
+        <type>header</type>
+        <label>Recording</label>
     </field>
     <field>
         <id>general.recording_enabled</id>
@@ -214,5 +216,21 @@
         <label>Recorded call directions</label>
         <type>text</type>
         <help>Comma-separated: inbound,outbound,internal.</help>
+    </field>
+    <field>
+        <type>header</type>
+        <label>Firewall integration</label>
+    </field>
+    <field>
+        <id>general.manage_firewall</id>
+        <label>Manage firewall rules</label>
+        <type>checkbox</type>
+        <help>Automatically add pass rules for the enabled SIP ports and media ranges on Apply. Rules are tagged "os-rustpbx:" and stay editable under Firewall - Rules. Turning this off removes the tagged rules again.</help>
+    </field>
+    <field>
+        <id>general.fw_interface</id>
+        <label>Firewall interface</label>
+        <type>dropdown</type>
+        <help>Interface the generated pass rules apply to.</help>
     </field>
 </form>

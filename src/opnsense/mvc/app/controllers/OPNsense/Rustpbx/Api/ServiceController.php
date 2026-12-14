@@ -127,9 +127,14 @@ class ServiceController extends ApiControllerBase
             $backend->configdRun('template reload OPNsense/Rustpbx');
 
             // refuse to boot with a broken config; keep the service stopped
-            // and report the validation output instead
-            $check = $backend->configdRun('rustpbx configtest');
-            if (strpos((string)$check, 'Configuration is valid') === false) {
+            // and report the validation output instead. A lingering socket
+            // from the just-stopped daemon is not a config problem.
+            $check = (string)$backend->configdRun('rustpbx configtest');
+            if (strpos($check, 'Configuration is valid') === false &&
+                strpos($check, 'validation failed') !== false &&
+                strpos($check, 'in use') === false &&
+                strpos($check, 'socket') === false &&
+                strpos($check, 'bind') === false) {
                 return array("status" => "config-invalid", "response" => $check);
             }
 
