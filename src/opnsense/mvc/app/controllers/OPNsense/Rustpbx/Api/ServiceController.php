@@ -121,6 +121,11 @@ class ServiceController extends ApiControllerBase
             // generate config.toml and rc.conf.d from templates
             $backend->configdRun('template reload OPNsense/Rustpbx');
 
+            // keep the plugin-generated firewall rules in sync
+            if ((string)$mdlGeneral->manage_firewall == "1") {
+                $backend->configdRun('rustpbx fw.sync');
+            }
+
             // (re)start daemon when enabled
             if ((string)$mdlGeneral->enabled == "1") {
                 $this->startAction();
@@ -139,6 +144,17 @@ class ServiceController extends ApiControllerBase
     {
         $backend = new Backend();
         $response = $backend->configdRun("rustpbx log");
+        return array("response" => $response);
+    }
+
+    /**
+     * query active calls from the rustpbx AMI
+     * @return array
+     */
+    public function showcallsAction()
+    {
+        $backend = new Backend();
+        $response = $backend->configdRun("rustpbx calls");
         return array("response" => $response);
     }
 }

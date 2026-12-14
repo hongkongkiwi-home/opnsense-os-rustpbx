@@ -29,6 +29,7 @@
     <li><a data-toggle="tab" href="#extensions">{{ lang._('Extensions') }}</a></li>
     <li><a data-toggle="tab" href="#trunks">{{ lang._('Trunks') }}</a></li>
     <li><a data-toggle="tab" href="#routes">{{ lang._('Routes') }}</a></li>
+    <li><a data-toggle="tab" href="#calls">{{ lang._('Active calls') }}</a></li>
     <li><a data-toggle="tab" href="#logs">{{ lang._('Log') }}</a></li>
 </ul>
 
@@ -110,6 +111,14 @@
                 <hr />
                 {{ lang._('Routes forward calls matching the pattern to a trunk. Lower priority numbers match first. Press Apply on the General tab to reload the service.') }}
             </div>
+        </div>
+    </div>
+
+    <div id="calls" class="tab-pane fade in">
+        <div class="col-md-12">
+            <button class="btn btn-default" id="refreshCallsAct" type="button"><b><i class="fa fa-refresh fa-fw"></i> {{ lang._('Refresh calls') }}</b></button>
+            <hr />
+            <pre id="callscmd"></pre>
         </div>
     </div>
 
@@ -215,6 +224,12 @@
         $('#refreshLogAct').click(function() {
             ajaxCall(url="/api/rustpbx/service/showlog", sendData={}, callback=function(data,status) {
                 $("#logcmd").text(data['response']);
+            });
+        });
+
+        $('#refreshCallsAct').click(function() {
+            ajaxCall(url="/api/rustpbx/service/showcalls", sendData={}, callback=function(data,status) {
+                $("#callscmd").text(data['response']);
             });
         });
     });

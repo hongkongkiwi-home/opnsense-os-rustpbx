@@ -12,6 +12,7 @@ rcvar=rustpbx_enable
 load_rc_config $name
 
 : ${rustpbx_enable:="NO"}
+: ${rustpbx_user:="_rustpbx"}
 : ${rustpbx_conf:="/usr/local/etc/rustpbx/config.toml"}
 : ${rustpbx_flags:=""}
 
@@ -21,19 +22,24 @@ pidfile=/var/run/rustpbx.pid
 start_precmd=rustpbx_start_precmd
 rustpbx_start_precmd()
 {
-    install -d -m 0755 /var/db/rustpbx
-    install -d -m 0755 /var/db/rustpbx/recordings
-    install -d -m 0755 /var/log/rustpbx
+    install -d -m 0750 -o ${rustpbx_user} -g ${rustpbx_user} /var/db/rustpbx
+    install -d -m 0750 -o ${rustpbx_user} -g ${rustpbx_user} /var/db/rustpbx/recordings
+    install -d -m 0750 -o ${rustpbx_user} -g ${rustpbx_user} /var/log/rustpbx
     install -d -m 0755 /usr/local/etc/rustpbx
-    [ -f ${rustpbx_conf} ] && chmod 600 ${rustpbx_conf}
+    # template engine rewrites the config as root; the daemon user needs to read it
+    if [ -f ${rustpbx_conf} ]; then
+        chmod 600 ${rustpbx_conf}
+        chown ${rustpbx_user} ${rustpbx_conf}
+    fi
 }
 
-# rustpbx runs in the foreground; detach with daemon(8) and record
-# the child pid so rc.subr can report status and stop it.
+# rustpbx runs in the foreground; detach with daemon(8), dropping to the
+# dedicated _rustpbx account, and record the child pid so rc.subr can
+# report status and stop it.
 start_cmd=rustpbx_start_cmd
 rustpbx_start_cmd()
 {
-    /usr/bin/daemon -f -p ${pidfile} ${command} --conf ${rustpbx_conf} ${rustpbx_flags}
+    /usr/bin/daemon -u ${rustpbx_user} -f -p ${pidfile} ${command} --conf ${rustpbx_conf} ${rustpbx_flags}
 }
 
 stop_postcmd=rustpbx_stop_postcmd

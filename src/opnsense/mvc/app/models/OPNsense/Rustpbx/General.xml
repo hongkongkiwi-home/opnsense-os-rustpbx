@@ -104,6 +104,19 @@
             <Default>1</Default>
             <Required>Y</Required>
         </ua_block_scanners>
+        <!-- Firewall integration -->
+        <manage_firewall type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </manage_firewall>
+        <fw_interface type="OptionField">
+            <Default>lan</Default>
+            <Required>Y</Required>
+            <OptionValues>
+                <lan value="lan">LAN</lan>
+                <wan value="wan">WAN</wan>
+            </OptionValues>
+        </fw_interface>
         <!-- Recording -->
         <recording_enabled type="BooleanField">
             <Default>0</Default>

@@ -105,6 +105,18 @@
         <help>Comma-separated IPs/networks allowed to call the Asterisk Manager Interface on the HTTP port.</help>
     </field>
     <field>
+        <id>general.manage_firewall</id>
+        <label>Manage firewall rules</label>
+        <type>checkbox</type>
+        <help>Automatically add pass rules for the enabled SIP ports and media ranges on Apply. Rules are tagged "os-rustpbx:" and stay editable under Firewall - Rules. Turning this off removes the tagged rules again.</help>
+    </field>
+    <field>
+        <id>general.fw_interface</id>
+        <label>Firewall interface</label>
+        <type>dropdown</type>
+        <help>Interface the generated pass rules apply to.</help>
+    </field>
+    <field>
         <id>general.console_allow_registration</id>
         <label>Allow console sign-up</label>
         <type>checkbox</type>
