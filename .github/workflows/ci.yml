@@ -22,13 +22,14 @@ jobs:
         run: find src -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: XML well-formedness
         run: |
-          python3 -c "
-import glob, xml.dom.minidom
-files = glob.glob('src/**/*.xml', recursive=True)
-assert files, 'no XML files found'
-for f in files:
-    xml.dom.minidom.parse(f)
-print(f'{len(files)} XML files OK')"
+          python3 - <<'PYEOF'
+          import glob, xml.dom.minidom
+          files = glob.glob('src/**/*.xml', recursive=True)
+          assert files, 'no XML files found'
+          for f in files:
+              xml.dom.minidom.parse(f)
+          print(f'{len(files)} XML files OK')
+          PYEOF
       - name: Template render tests (Jinja2 -> TOML validation)
         run: |
           pip install jinja2
