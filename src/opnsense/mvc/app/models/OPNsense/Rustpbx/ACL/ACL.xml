@@ -1,0 +1,9 @@
+<acl>
+   <page-services-rustpbx>
+      <name>Services: RustPBX</name>
+      <patterns>
+         <pattern>ui/rustpbx/*</pattern>
+         <pattern>api/rustpbx/*</pattern>
+      </patterns>
+   </page-services-rustpbx>
+</acl>

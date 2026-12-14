@@ -1,0 +1,12 @@
+os-rustpbx runs RustPBX (https://github.com/restsend/rustpbx) as a
+managed service on OPNsense. RustPBX is a lightweight, memory-safe
+SIP PBX written in Rust: it registers clients (UDP/TCP SIP and
+WebRTC), routes extension-to-extension calls, relays RTP media and
+exposes a web console on a configurable port.
+
+The plugin manages the service lifecycle and generates
+/usr/local/etc/rustpbx/config.toml from the GUI settings.
+Extensions and trunks are administered through RustPBX's own
+web console (default http://<firewall>:8080/console/).
+
+WWW: https://github.com/hongkongkiwi/opnsense-os-rustpbx

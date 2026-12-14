@@ -1,0 +1,5 @@
+<menu>
+  <Services>
+    <RustPBX cssClass="fa fa-phone" url="/ui/rustpbx/general/index" />
+  </Services>
+</menu>

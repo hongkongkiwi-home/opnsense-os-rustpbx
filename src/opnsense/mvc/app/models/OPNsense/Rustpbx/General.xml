@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<model>
+    <mount>//OPNsense/rustpbx/general</mount>
+    <description>RustPBX configuration</description>
+    <version>0.1.0</version>
+    <items>
+        <enabled type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </enabled>
+        <http_addr type="TextField">
+            <Default>0.0.0.0:8080</Default>
+            <Required>Y</Required>
+        </http_addr>
+        <log_level type="OptionField">
+            <Default>info</Default>
+            <Required>Y</Required>
+            <OptionValues>
+                <error value="error">error</error>
+                <warn value="warn">warn</warn>
+                <info value="info">info</info>
+                <debug value="debug">debug</debug>
+                <trace value="trace">trace</trace>
+            </OptionValues>
+        </log_level>
+        <database_url type="TextField">
+            <Default>sqlite:///var/db/rustpbx/rustpbx.sqlite3</Default>
+            <Required>Y</Required>
+        </database_url>
+        <proxy_addr type="TextField">
+            <Default>0.0.0.0</Default>
+            <Required>Y</Required>
+        </proxy_addr>
+        <udp_port type="IntegerField">
+            <Default>5060</Default>
+            <Required>Y</Required>
+            <MinimumValue>1</MinimumValue>
+            <MaximumValue>65535</MaximumValue>
+        </udp_port>
+        <registrar_expires type="IntegerField">
+            <Default>300</Default>
+            <Required>Y</Required>
+            <MinimumValue>30</MinimumValue>
+            <MaximumValue>86400</MaximumValue>
+        </registrar_expires>
+        <external_ip type="TextField"/>
+        <rtp_start_port type="IntegerField">
+            <Default>12000</Default>
+            <Required>Y</Required>
+            <MinimumValue>1024</MinimumValue>
+            <MaximumValue>65535</MaximumValue>
+        </rtp_start_port>
+        <rtp_end_port type="IntegerField">
+            <Default>42000</Default>
+            <Required>Y</Required>
+            <MinimumValue>1024</MinimumValue>
+            <MaximumValue>65535</MaximumValue>
+        </rtp_end_port>
+    </items>
+</model>

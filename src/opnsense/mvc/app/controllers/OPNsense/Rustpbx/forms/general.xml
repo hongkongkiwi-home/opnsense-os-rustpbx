@@ -1,0 +1,62 @@
+<form>
+    <field>
+        <id>general.enabled</id>
+        <label>Enable</label>
+        <type>checkbox</type>
+        <help>Start the RustPBX service. The daemon runs as /usr/local/bin/rustpbx with the generated config.</help>
+    </field>
+    <field>
+        <id>general.http_addr</id>
+        <label>HTTP console listen address</label>
+        <type>text</type>
+        <help>Address and port for the RustPBX web console, Realtime WebSocket Interface and AMI. Default 0.0.0.0:8080. Restrict access to this port with firewall rules; do not expose it to the WAN.</help>
+    </field>
+    <field>
+        <id>general.proxy_addr</id>
+        <label>SIP listen address</label>
+        <type>text</type>
+        <help>IP address the SIP proxy binds to. Default 0.0.0.0 listens on all interfaces. Bind to the LAN address to keep SIP off the WAN.</help>
+    </field>
+    <field>
+        <id>general.udp_port</id>
+        <label>SIP UDP port</label>
+        <type>number</type>
+        <help>UDP port for SIP signalling, default 5060.</help>
+    </field>
+    <field>
+        <id>general.registrar_expires</id>
+        <label>Registration expiry (seconds)</label>
+        <type>number</type>
+        <help>Default lifetime granted to registered clients, in seconds.</help>
+    </field>
+    <field>
+        <id>general.external_ip</id>
+        <label>External IP (NAT)</label>
+        <type>text</type>
+        <help>Public IPv4 advertised in SDP for clients calling in over the WAN or VPN. Leave empty when all clients are on the LAN.</help>
+    </field>
+    <field>
+        <id>general.rtp_start_port</id>
+        <label>RTP port range start</label>
+        <type>number</type>
+        <help>First port of the RTP relay range. Plan roughly two ports per concurrent call.</help>
+    </field>
+    <field>
+        <id>general.rtp_end_port</id>
+        <label>RTP port range end</label>
+        <type>number</type>
+        <help>Last port of the RTP relay range.</help>
+    </field>
+    <field>
+        <id>general.database_url</id>
+        <label>Database URL</label>
+        <type>text</type>
+        <help>SQLite by default. Also supports postgres:// or mysql:// URLs.</help>
+    </field>
+    <field>
+        <id>general.log_level</id>
+        <label>Log level</label>
+        <type>dropdown</type>
+        <help>Verbosity for /var/log/rustpbx/rustpbx.log.</help>
+    </field>
+</form>
