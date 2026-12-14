@@ -105,6 +105,65 @@
         <help>Comma-separated IPs/networks allowed to call the Asterisk Manager Interface on the HTTP port.</help>
     </field>
     <field>
+        <id>general.ua_block_scanners</id>
+        <label>Block scanner User-Agents</label>
+        <type>checkbox</type>
+        <help>Reject well-known SIP scanner/hacking tools (sipvicious, sipsak, sipcli, ...). Strongly recommended.</help>
+    </field>
+    <field>
+        <id>general.ua_black_list</id>
+        <label>User-Agent blacklist</label>
+        <type>text</type>
+        <help>Comma-separated substrings; matching requests are always denied.</help>
+    </field>
+    <field>
+        <id>general.ua_white_list</id>
+        <label>User-Agent whitelist</label>
+        <type>text</type>
+        <help>Comma-separated substrings. When non-empty only matching User-Agents are accepted.</help>
+    </field>
+    <field>
+        <id>general.acl_deny</id>
+        <label>SIP denied networks</label>
+        <type>text</type>
+        <help>Comma-separated CIDR list denied before allow rules are evaluated, e.g. 203.0.113.0/24.</help>
+    </field>
+    <field>
+        <id>general.acl_allow</id>
+        <label>SIP allowed networks</label>
+        <type>text</type>
+        <help>Comma-separated CIDR list. When set, only these networks may send SIP requests, e.g. 192.168.1.0/24,10.0.0.0/8.</help>
+    </field>
+    <field>
+        <id>general.comfort_noise</id>
+        <label>Comfort noise</label>
+        <type>checkbox</type>
+        <help>Emit comfort noise instead of digital silence on silent legs.</help>
+    </field>
+    <field>
+        <id>general.sipflow_enabled</id>
+        <label>SIP signaling capture</label>
+        <type>checkbox</type>
+        <help>Record full SIP signaling flows (viewable in the RustPBX console) to disk.</help>
+    </field>
+    <field>
+        <id>general.sipflow_root</id>
+        <label>Signaling capture directory</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>general.console_admin_user</id>
+        <label>Console admin username</label>
+        <type>text</type>
+        <help>Create or reset the RustPBX web console administrator on Apply. Leave empty to keep the current account.</help>
+    </field>
+    <field>
+        <id>general.console_admin_password</id>
+        <label>Console admin password</label>
+        <type>password</type>
+        <help>Used together with the admin username above. Stored in the firewall config; both fields are required to create or reset the account.</help>
+    </field>
+    <field>
         <id>general.manage_firewall</id>
         <label>Manage firewall rules</label>
         <type>checkbox</type>

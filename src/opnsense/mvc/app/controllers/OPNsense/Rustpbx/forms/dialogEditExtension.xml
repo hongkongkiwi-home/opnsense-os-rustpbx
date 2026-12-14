@@ -21,4 +21,16 @@
         <label>Display name</label>
         <type>text</type>
     </field>
+    <field>
+        <id>extension.realm</id>
+        <label>Realm</label>
+        <type>text</type>
+        <help>Optional SIP digest realm. Leave empty for the server default.</help>
+    </field>
+    <field>
+        <id>extension.allow_guest_calls</id>
+        <label>Allow calls without registration</label>
+        <type>checkbox</type>
+        <help>Permit this user to place calls without an active registration.</help>
+    </field>
 </form>

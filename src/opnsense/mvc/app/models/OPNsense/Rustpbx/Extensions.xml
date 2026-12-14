@@ -2,7 +2,7 @@
 <model>
     <mount>//OPNsense/rustpbx/extensions</mount>
     <description>RustPBX extensions (SIP users)</description>
-    <version>0.2.0</version>
+    <version>0.3.0</version>
     <items>
         <extensions type="ArrayField">
             <extension type="ArrayField">
@@ -22,6 +22,11 @@
                     <ValidationMessage>4-128 characters; double quotes and backslashes are not allowed.</ValidationMessage>
                 </password>
                 <display_name type="TextField"/>
+                <realm type="TextField"/>
+                <allow_guest_calls type="BooleanField">
+                    <Default>0</Default>
+                    <Required>Y</Required>
+                </allow_guest_calls>
             </extension>
         </extensions>
     </items>

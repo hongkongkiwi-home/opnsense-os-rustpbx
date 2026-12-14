@@ -2,7 +2,7 @@
 <model>
     <mount>//OPNsense/rustpbx/general</mount>
     <description>RustPBX configuration</description>
-    <version>0.2.0</version>
+    <version>0.3.0</version>
     <items>
         <enabled type="BooleanField">
             <Default>0</Default>
@@ -104,6 +104,28 @@
             <Default>1</Default>
             <Required>Y</Required>
         </ua_block_scanners>
+        <ua_white_list type="TextField"/>
+        <ua_black_list type="TextField"/>
+        <!-- SIP ACL -->
+        <acl_allow type="TextField"/>
+        <acl_deny type="TextField"/>
+        <!-- Media -->
+        <comfort_noise type="BooleanField">
+            <Default>1</Default>
+            <Required>Y</Required>
+        </comfort_noise>
+        <!-- Signaling capture -->
+        <sipflow_enabled type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </sipflow_enabled>
+        <sipflow_root type="TextField">
+            <Default>/var/db/rustpbx/sipflow</Default>
+            <Required>Y</Required>
+        </sipflow_root>
+        <!-- Console admin bootstrap -->
+        <console_admin_user type="TextField"/>
+        <console_admin_password type="PasswordField"/>
         <!-- Firewall integration -->
         <manage_firewall type="BooleanField">
             <Default>0</Default>

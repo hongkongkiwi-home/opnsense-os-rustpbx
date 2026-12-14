@@ -20,15 +20,23 @@ Package name: `os-rustpbx` (plugin directory `net/rustpbx` inside
   `ssl_private_key`), and WebSocket for WebRTC clients — each independently
   toggleable.
 - **Extensions tab**: static `memory` user backend generated into
-  `config.toml` (username, digest password, display name, enable toggle).
+  `config.toml` (username, digest password, display name, realm,
+  registrationless-calling flag, enable toggle).
 - **Trunks tab**: provider gateways (dest, failover dest, auth, max calls,
   direction, inbound host allow-list).
 - **Routes tab**: dial-pattern routing (`to.user` regex → trunk, priority
   ordered), matching rustpbx's documented route file format.
 - **Recording**: local WAV recording with direction filter and auto-start.
-- **Console**: sign-up policy, secure cookie, stable session secret; AMI
-  network allow-list.
-- **Anti-scan**: blocks sipvicious/sipsak/sipcli-class User-Agents by default.
+- **Signaling capture**: optional sipflow SQLite capture.
+- **SIP ACLs**: allow/deny CIDR rules and User-Agent white/blacklists
+  alongside the built-in scanner blocking.
+- **Console**: sign-up policy, secure cookie, stable session secret, admin
+  account bootstrap; AMI network allow-list.
+- **Config validation**: Apply runs `rustpbx check-config` and refuses to
+  boot on invalid config; missing-binary state is shown in the GUI.
+- **Firewall integration**: tagged pass rules synced on Apply (ports + media
+  ranges), pruned when disabled.
+- **Active calls**: live AMI `/calls` view; installed version shown in the GUI.
 - Generated files: `/usr/local/etc/rustpbx/config.toml` (mode 0600),
   `/etc/rc.conf.d/rustpbx`, `/usr/local/etc/rc.d/rustpbx`.
 
@@ -64,12 +72,45 @@ build locally:
 
 ### 3. Configure
 
-1. **Services → RustPBX → General**: enable, set transports, **Apply**.
+1. **Services → RustPBX → General**: enable, set transports, **Apply**. Apply
+   runs `rustpbx check-config` first — a broken config is reported and the
+   service is left stopped instead of crash-looping.
 2. **Extensions / Trunks / Routes** tabs: add entries, then **Apply** again
    (grid changes need a service reload to take effect).
 3. Point a client (e.g. Linphone) at `<firewall>:5060` UDP with an extension
    you created. WebRTC/browser clients use the WebSocket port; calls between
    extensions connect directly.
+
+#### Linphone walkthrough
+
+1. Account assistant → *Use SIP account*.
+2. SIP Identity: `sip:1001@<firewall-LAN-IP>`; SIP Server address:
+   `<firewall-LAN-IP>`; SIP User ID: `1001`; Password: the extension password.
+3. Transport: UDP (or TLS when the TLS port + certs are configured).
+4. Press *Done* — the status should show **Registered**; call `1002` to test.
+
+#### Browser clients (WebRTC)
+
+Browsers require a secure context, so `ws://` only works on localhost. Serve
+`wss://` by fronting the WebSocket port with the OPNsense **os-caddy** or
+**os-nginx** plugin (reverse-proxy `wss://host/ws` → `127.0.0.1:<ws_port>/ws`,
+TLS via ACME) and set the plugin's TLS certificate paths to the same PEMs.
+
+#### Console admin
+
+Set **Console admin username/password** on the General tab and press Apply —
+rustpbx creates or resets that console super user on every start while the
+fields are populated (clear both fields afterwards to stop re-applying).
+
+#### Backups
+
+OPNsense's own backup covers the plugin settings (they live in config.xml).
+rustpbx's database, recordings and captures live under `/var/db/rustpbx` —
+snapshot them with:
+
+```sh
+configctl rustpbx backup   # writes /usr/local/backups/rustpbx/*.tar.gz
+```
 
 ## Firewall notes
 
@@ -107,10 +148,16 @@ on `v*` tags.
 - [x] Recording, console and AMI options
 - [x] Plugin-generated firewall rules (tagged `os-rustpbx:`, pruned when disabled)
 - [x] Dedicated non-root `_rustpbx` daemon account
-- [x] Active-calls view (AMI `/calls` over localhost)
+- [x] Active-calls view (AMI `/calls` over localhost) + version display
+- [x] SIP ACL rules + UA white/blacklists, comfort noise, sipflow capture
+- [x] `check-config` validation gate on Apply; binary-missing state in GUI
+- [x] Console super-user bootstrap from the plugin
+- [x] Backup action for the rustpbx data directory
 - [x] FreeBSD CI (package + binary) with release artifacts
 - [ ] Live registration table — needs a public listing endpoint in RustPBX
       (today only trunk registrations are exposed via AMI); tracked upstream
+- [ ] Queues / IVR grids (rustpbx supports them; not wired yet)
+- [ ] HA / cluster configuration
 - [ ] FreeBSD port for `rustpbx` (needs crate list generated on FreeBSD);
       until then releases carry a prebuilt `rustpbx-freebsd14-amd64` binary
       and `install-binary.sh` wires it up in one step

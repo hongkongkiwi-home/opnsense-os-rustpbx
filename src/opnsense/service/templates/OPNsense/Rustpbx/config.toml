@@ -39,6 +39,34 @@ ua_block_scanners = true
 {% else %}
 ua_block_scanners = false
 {% endif %}
+{% if OPNsense.rustpbx.general.ua_black_list != '' %}
+ua_black_list = ["{{ OPNsense.rustpbx.general.ua_black_list.replace(',', '", "') }}"]
+{% endif %}
+{% if OPNsense.rustpbx.general.ua_white_list != '' %}
+ua_white_list = ["{{ OPNsense.rustpbx.general.ua_white_list.replace(',', '", "') }}"]
+{% endif %}
+{% if OPNsense.rustpbx.general.acl_deny != '' or OPNsense.rustpbx.general.acl_allow != '' %}
+acl_rules = [
+{% if OPNsense.rustpbx.general.acl_deny != '' %}{% for net in OPNsense.rustpbx.general.acl_deny.split(',') %}
+    "deny {{ net.strip() }}",
+{% endfor %}{% endif %}
+{% if OPNsense.rustpbx.general.acl_allow != '' %}{% for net in OPNsense.rustpbx.general.acl_allow.split(',') %}
+    "allow {{ net.strip() }}",
+{% endfor %}{% endif %}
+]
+{% endif %}
+
+{% if OPNsense.rustpbx.general.comfort_noise == '1' %}
+[media]
+comfort_noise = true
+{% endif %}
+
+{% if OPNsense.rustpbx.general.sipflow_enabled == '1' %}
+[sipflow]
+type = "local"
+engine = "sqlite"
+root = "{{ OPNsense.rustpbx.general.sipflow_root }}"
+{% endif %}
 
 {# Trunks #}
 {% for trunk in helpers.toList('OPNsense.rustpbx.trunks.trunk') %}
@@ -75,7 +103,7 @@ type = "memory"
 users = [
 {% for ext in ext_list %}
 {% if ext.enabled == '1' %}
-    { username = "{{ ext.username }}", password = "{{ ext.password }}", display_name = "{{ ext.display_name }}" },
+    { username = "{{ ext.username }}", password = "{{ ext.password }}", display_name = "{{ ext.display_name }}"{% if ext.realm != '' %}, realm = "{{ ext.realm }}"{% endif %}{% if ext.allow_guest_calls == '1' %}, allow_guest_calls = true{% endif %} },
 {% endif %}
 {% endfor %}
 ]

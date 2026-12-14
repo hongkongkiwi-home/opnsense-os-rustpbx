@@ -11,5 +11,6 @@ fi
 install -d -m 0755 /usr/local/etc/rustpbx
 install -d -m 0750 -o _rustpbx -g _rustpbx /var/db/rustpbx
 install -d -m 0750 -o _rustpbx -g _rustpbx /var/db/rustpbx/recordings
+install -d -m 0750 -o _rustpbx -g _rustpbx /var/db/rustpbx/sipflow
 install -d -m 0750 -o _rustpbx -g _rustpbx /var/log/rustpbx
 install -d -m 0755 /usr/local/etc/rustpbx/certs

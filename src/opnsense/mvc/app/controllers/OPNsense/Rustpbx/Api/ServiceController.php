@@ -101,6 +101,11 @@ class ServiceController extends ApiControllerBase
             $status = "unknown";
         }
 
+        // surface a missing binary explicitly instead of a generic failure
+        if (!is_file("/usr/local/bin/rustpbx")) {
+            $status = "binary-missing";
+        }
+
         return array("status" => $status);
     }
 
@@ -120,6 +125,13 @@ class ServiceController extends ApiControllerBase
 
             // generate config.toml and rc.conf.d from templates
             $backend->configdRun('template reload OPNsense/Rustpbx');
+
+            // refuse to boot with a broken config; keep the service stopped
+            // and report the validation output instead
+            $check = $backend->configdRun('rustpbx configtest');
+            if (strpos((string)$check, 'Configuration is valid') === false) {
+                return array("status" => "config-invalid", "response" => $check);
+            }
 
             // keep the plugin-generated firewall rules in sync
             if ((string)$mdlGeneral->manage_firewall == "1") {
@@ -155,6 +167,17 @@ class ServiceController extends ApiControllerBase
     {
         $backend = new Backend();
         $response = $backend->configdRun("rustpbx calls");
+        return array("response" => $response);
+    }
+
+    /**
+     * report the installed rustpbx version
+     * @return array
+     */
+    public function showversionAction()
+    {
+        $backend = new Backend();
+        $response = $backend->configdRun("rustpbx version");
         return array("response" => $response);
     }
 }

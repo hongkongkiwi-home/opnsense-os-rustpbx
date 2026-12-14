@@ -24,6 +24,7 @@ rustpbx_start_precmd()
 {
     install -d -m 0750 -o ${rustpbx_user} -g ${rustpbx_user} /var/db/rustpbx
     install -d -m 0750 -o ${rustpbx_user} -g ${rustpbx_user} /var/db/rustpbx/recordings
+    install -d -m 0750 -o ${rustpbx_user} -g ${rustpbx_user} /var/db/rustpbx/sipflow
     install -d -m 0750 -o ${rustpbx_user} -g ${rustpbx_user} /var/log/rustpbx
     install -d -m 0755 /usr/local/etc/rustpbx
     # template engine rewrites the config as root; the daemon user needs to read it

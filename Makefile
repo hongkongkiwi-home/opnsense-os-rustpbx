@@ -1,5 +1,5 @@
 PLUGIN_NAME=		rustpbx
-PLUGIN_VERSION=		0.2.0
+PLUGIN_VERSION=		0.3.0
 PLUGIN_COMMENT=		RustPBX - lightweight SIP PBX and registrar written in Rust
 PLUGIN_MAINTAINER=	hongkongkiwi
 

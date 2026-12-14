@@ -39,7 +39,12 @@ def general(overrides=None):
         "webrtc_start_port": 30000, "webrtc_end_port": 40000,
         "console_allow_registration": "0", "console_secure_cookie": "1",
         "console_session_secret": "abcd1234",
+        "console_admin_user": "", "console_admin_password": "",
         "ami_allows": "127.0.0.1,10.0.0.0/8", "ua_block_scanners": "1",
+        "ua_white_list": "", "ua_black_list": "",
+        "acl_allow": "", "acl_deny": "",
+        "comfort_noise": "1",
+        "sipflow_enabled": "0", "sipflow_root": "/var/db/rustpbx/sipflow",
         "recording_enabled": "1", "recording_auto_start": "1",
         "recording_path": "/var/db/rustpbx/recordings",
         "recording_directions": "inbound,outbound",
@@ -60,8 +65,10 @@ def context(general_data, extensions, trunks, routes):
     ctx["helpers"] = Helpers(ctx)
     return ctx
 
-EX = [{"enabled": "1", "username": "1001", "password": "s3cret!", "display_name": "Alice"},
-      {"enabled": "0", "username": "1002", "password": "x4pass", "display_name": ""}]
+EX = [{"enabled": "1", "username": "1001", "password": "s3cret!", "display_name": "Alice",
+       "realm": "", "allow_guest_calls": "0"},
+      {"enabled": "0", "username": "1002", "password": "x4pass", "display_name": "",
+       "realm": "pbx.local", "allow_guest_calls": "1"}]
 TR = [{"enabled": "1", "name": "provider_a", "dest": "sip:sip.provider.com:5060",
        "backup_dest": "sip:backup.provider.com", "username": "myuser", "password": "tkpass",
        "max_calls": 50, "direction": "bidirectional", "inbound_hosts": "203.0.113.50,203.0.113.51"},
@@ -131,6 +138,22 @@ ctx3 = context(general({"udp_port": 0}), EX, TR, RO)
 c3 = parse_toml("no-udp", render("config.toml", ctx3))
 assert "udp_port" not in c3["proxy"] and c3["proxy"]["tcp_port"] == 5060
 print("[no-udp] assertions passed")
+
+# Case 4: security extras — ACL rules, UA lists, sipflow capture
+ctx4 = context(general({
+    "acl_deny": "203.0.113.0/24, 198.51.100.7/32", "acl_allow": "192.168.1.0/24,10.0.0.0/8",
+    "ua_black_list": "superphone,my-sip-tool", "ua_white_list": "",
+    "sipflow_enabled": "1",
+}), EX, TR, RO)
+c4 = parse_toml("security-extras", render("config.toml", ctx4))
+assert c4["proxy"]["acl_rules"] == ["deny 203.0.113.0/24", "deny 198.51.100.7/32",
+                                     "allow 192.168.1.0/24", "allow 10.0.0.0/8"]
+assert c4["proxy"]["ua_black_list"] == ["superphone", "my-sip-tool"]
+assert "ua_white_list" not in c4["proxy"]
+assert c4["sipflow"]["root"] == "/var/db/rustpbx/sipflow" and c4["sipflow"]["engine"] == "sqlite"
+assert c4["proxy"]["user_backends"][0]["users"][0] == {
+    "username": "1001", "password": "s3cret!", "display_name": "Alice"}
+print("[security-extras] assertions passed")
 
 # rc.conf.d rendering
 rc1 = render("rc.conf.d", ctx)

@@ -44,6 +44,7 @@
                 <button class="btn btn-default" id="stopAct" type="button"><b><i class="fa fa-stop fa-fw"></i> {{ lang._('Stop') }}</b></button>
                 <button class="btn btn-default" id="restartAct" type="button"><b><i class="fa fa-refresh fa-fw"></i> {{ lang._('Restart') }}</b></button>
                 <span class="label label-default pull-right" id="statusLabel" style="margin-top: 6px;">{{ lang._('Unknown') }}</span>
+                <span class="pull-right" id="versionLabel" style="margin-right: 12px; margin-top: 8px; color: #777;"></span>
             </div>
         </div>
     </div>
@@ -147,6 +148,8 @@
             $('#statusLabel').addClass('label-danger').text('{{ lang._('Stopped') }}');
         } else if (status === 'disabled') {
             $('#statusLabel').addClass('label-default').text('{{ lang._('Disabled') }}');
+        } else if (status === 'binary-missing') {
+            $('#statusLabel').addClass('label-danger').text('{{ lang._('No rustpbx binary') }}');
         } else {
             $('#statusLabel').text('{{ lang._('Unknown') }}');
         }
@@ -166,6 +169,9 @@
             $('.selectpicker').selectpicker();
         });
         refreshRustpbxStatus();
+        ajaxCall(url="/api/rustpbx/service/showversion", sendData={}, callback=function(data,status) {
+            $("#versionLabel").text((data['response'] || '').trim());
+        });
 
         $('#grid-extensions').UIBootgrid({
             search:'/api/rustpbx/extensions/search/',
@@ -198,6 +204,9 @@
         $('#applyAct').click(function() {
             saveFormToEndpoint(url="/api/rustpbx/general/set", formid='frm_general_settings',callback_ok=function(){
                 ajaxCall(url="/api/rustpbx/service/reconfigure", sendData={}, callback=function(data,status) {
+                    if (data['status'] === 'config-invalid') {
+                        alert('{{ lang._('Configuration invalid, service left stopped:') }}\n' + (data['response'] || ''));
+                    }
                     refreshRustpbxStatus();
                 });
             });
