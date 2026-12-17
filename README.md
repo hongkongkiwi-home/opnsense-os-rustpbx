@@ -1,6 +1,28 @@
+<div align="center">
+
 # os-rustpbx — RustPBX for OPNsense
 
-[![CI](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/ci.yml/badge.svg)](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/ci.yml)
+**Managed [RustPBX](https://github.com/restsend/rustpbx) SIP PBX and WebRTC registrar plugin for OPNsense.**
+
+<p>
+  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/release.yml"><img src="https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/release.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/releases/latest"><img src="https://img.shields.io/github/v/release/hongkongkiwi-opnsense/opnsense-os-rustpbx?label=release" alt="Latest Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--2--Clause-blue.svg" alt="License: BSD-2-Clause" /></a>
+  <img src="https://img.shields.io/badge/OPNsense-24%20%2F%2025%20%2F%2026-D94F00.svg" alt="OPNsense 24 / 25 / 26" />
+  <img src="https://img.shields.io/badge/FreeBSD-14%20amd64-AB2B28.svg" alt="FreeBSD 14 amd64" />
+</p>
+
+<p>
+  <a href="#features">Features</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#3-configure">Configure</a> ·
+  <a href="#development">Development</a> ·
+  <a href="#related-opnsense-plugins">Related</a>
+</p>
+
+</div>
+
+---
 
 An [OPNsense](https://opnsense.org) plugin that runs
 [RustPBX](https://github.com/restsend/rustpbx) — a lightweight SIP PBX
@@ -45,12 +67,12 @@ collection ([`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnse
   by `_rustpbx`) and `/etc/rc.conf.d/rustpbx`; rc.d service script installed
   at `/usr/local/etc/rc.d/rustpbx`.
 
-## Install
+## Installation
 
 > **Release status:** No `v*` release has been tagged yet (current `Makefile`
 > version: `0.3.0`). Until the first `v*` release is published, download the
 > prebuilt package and FreeBSD binary from
-> [GitHub Actions](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/ci.yml)
+> [GitHub Actions](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/release.yml)
 > artifacts or build them locally. Once a `v*` `.pkg` release is tagged,
 > `os-rustpbx` will automatically join the signed
 > [`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages)
@@ -71,7 +93,7 @@ fetch -o - https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-r
 
 Until the first `v*` release is tagged, download the `rustpbx-freebsd14-amd64`
 artifact from
-[GitHub Actions](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/ci.yml)
+[GitHub Actions](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/release.yml)
 and install it to `/usr/local/bin/rustpbx` (`chmod 0755`), or build it
 yourself on FreeBSD 14.x (VM, jail, CI runner):
 
@@ -105,7 +127,7 @@ pkg install os-rustpbx
 #### From CI artifacts or a local build (available now)
 
 Download `os-rustpbx-*.pkg` from the `os-rustpbx-package` artifact on
-[GitHub Actions](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/ci.yml)
+[GitHub Actions](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/release.yml)
 (or a GitHub Release once tagged) and install it with `pkg add os-rustpbx-*.pkg`,
 or build locally on FreeBSD using [`build.sh`](build.sh):
 
@@ -182,12 +204,12 @@ build.sh                     local FreeBSD package build helper
 install-binary.sh            installs prebuilt rustpbx binary from releases
 ```
 
-CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs PHP 8.2
-syntax checks, XML well-formedness checks, and the template render tests
-([`tests/render_test.py`](tests/render_test.py)) on pushes to `main`, `v*`
-tags, and pull requests. It then builds the `os-rustpbx` `.pkg` and natively
-builds `rustpbx` (upstream tag `0.5.2`) inside FreeBSD 14.2 VMs
-(`vmactions/freebsd-vm`). On `v*` tags, CI attaches both artifacts (plus the
+CI ([`.github/workflows/release.yml`](.github/workflows/release.yml)) runs PHP
+8.2 syntax checks, shell syntax checks, XML/JSON validation, and the template
+render tests ([`tests/render_test.py`](tests/render_test.py)) on pushes to
+`main`, `v*` tags, and pull requests. It then builds the `os-rustpbx` `.pkg`
+and natively builds `rustpbx` (upstream tag `0.5.2`) inside FreeBSD 14.2 VMs
+(`vmactions/freebsd-vm`). On `v*` tags, CI publishes both artifacts (plus the
 binary's `.sha256` checksum) to the GitHub Release and dispatches a catalog
 refresh to [`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages).
 
@@ -212,6 +234,14 @@ refresh to [`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsen
       until then releases carry a prebuilt `rustpbx-freebsd14-amd64` binary
       and `install-binary.sh` wires it up in one step
 - [ ] Upstream PR to opnsense/plugins
+
+## Related OPNsense Plugins
+
+Part of the [`hongkongkiwi-opnsense`](https://github.com/hongkongkiwi-opnsense) OPNsense plugin collection:
+
+- **[`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages)** — Unified signed FreeBSD/OPNsense `pkg` repository.
+- **[`os-wechat-bridge`](https://github.com/hongkongkiwi-opnsense/opnsense-os-wechat-bridge)** — Always-on pure-Rust WeChat (iLink) bridge with REST + SSE API.
+- **[`os-authmonkey`](https://github.com/hongkongkiwi-opnsense/opnsense-os-authmonkey)** — Self-hosted identity provider, forward-auth SSO and OAuth 2.1 server for MCP clients.
 
 ## License
 

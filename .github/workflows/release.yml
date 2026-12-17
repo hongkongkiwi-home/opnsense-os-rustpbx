@@ -1,0 +1,180 @@
+name: Test & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (SHA-256)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --depth=1 origin "refs/pull/${{ github.event.number }}/head"
+          else
+            git fetch --depth=1 origin "${{ github.sha }}"
+          fi
+          git checkout --detach FETCH_HEAD
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - name: PHP syntax check
+        run: find src -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Shell syntax checks
+        run: |
+          for f in scripts/*.sh install-binary.sh build.sh; do
+            [ -f "$f" ] || continue
+            sh -n "$f"
+          done
+      - name: Shell scripts are executable in the git index
+        run: |
+          fail=0
+          for f in $(git ls-files '*.sh' 'src/etc/rc.d/*' 'src/etc/rc.syshook.d/start/*' 'plugin/src/etc/rc.d/*' 'src/usr/local/etc/rc.d/*'); do
+            if ! git ls-files -s "$f" | grep -q '^100755 '; then
+              echo "not executable in git: $f" >&2
+              fail=1
+            fi
+          done
+          exit $fail
+      - name: XML & JSON validation
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          for p in pathlib.Path("src").rglob("*.xml"):
+              ET.parse(p)
+          json.loads(pathlib.Path("src/opnsense/version/rustpbx").read_text())
+          print("XML/JSON OK")
+          PY
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Template render tests (Jinja2 -> TOML validation)
+        run: |
+          python -m pip install --quiet jinja2
+          python tests/render_test.py
+  build-freebsd-pkg:
+    needs: [test-plugin]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository (SHA-256)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --depth=1 origin "refs/pull/${{ github.event.number }}/head"
+          else
+            git fetch --depth=1 origin "${{ github.sha }}"
+          fi
+          git checkout --detach FETCH_HEAD
+      - name: Build os-rustpbx package on FreeBSD
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: "14.2"
+          usesh: true
+          prepare: |
+            pkg install -y git
+          run: |
+            git clone --depth 1 https://github.com/opnsense/plugins /tmp/plugins
+            rm -rf /tmp/plugins/net/rustpbx
+            cp -a "$GITHUB_WORKSPACE" /tmp/plugins/net/rustpbx
+            rm -rf /tmp/plugins/net/rustpbx/.git
+            make -C /tmp/plugins/net/rustpbx package
+            mkdir -p "$GITHUB_WORKSPACE/dist"
+            cp /tmp/plugins/net/rustpbx/work/pkg/*.pkg "$GITHUB_WORKSPACE/dist/"
+            test -n "$(find "$GITHUB_WORKSPACE/dist" -name '*.pkg' -print -quit)"
+            ls -lh "$GITHUB_WORKSPACE/dist/"
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: os-rustpbx-pkg
+          path: |
+            dist/*.pkg
+          retention-days: 14
+  build-rustpbx-binary:
+    needs: [test-plugin]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository (SHA-256)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --depth=1 origin "refs/pull/${{ github.event.number }}/head"
+          else
+            git fetch --depth=1 origin "${{ github.sha }}"
+          fi
+          git checkout --detach FETCH_HEAD
+      - name: Build rustpbx for FreeBSD
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: "14.2"
+          usesh: true
+          prepare: |
+            pkg install -y git rust
+          run: |
+            # cargo linking OOMs the default VM; add swap and limit parallelism
+            dd if=/dev/zero of=/usr/swap0 bs=1m count=6144 || true
+            chmod 0600 /usr/swap0 || true
+            swapon /usr/swap0 || true
+            git clone --depth 1 --branch 0.5.2 --recurse-submodules https://github.com/restsend/rustpbx /tmp/rustpbx
+            cd /tmp/rustpbx
+            cargo build --release -j 2
+            mkdir -p "$GITHUB_WORKSPACE/dist"
+            cp target/release/rustpbx "$GITHUB_WORKSPACE/dist/rustpbx-freebsd14-amd64"
+            sha256 -r "$GITHUB_WORKSPACE/dist/rustpbx-freebsd14-amd64" > "$GITHUB_WORKSPACE/dist/rustpbx-freebsd14-amd64.sha256"
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rustpbx-binary
+          path: |
+            dist/rustpbx-freebsd14-amd64
+            dist/rustpbx-freebsd14-amd64.sha256
+          retention-days: 14
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-freebsd-pkg, build-rustpbx-binary]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/os-rustpbx-pkg/*
+            artifacts/rustpbx-binary/*
+      - name: Notify opnsense-packages catalog
+        env:
+          PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
+        run: |
+          if [ -z "$PACKAGES_TOKEN" ]; then
+            echo "PACKAGES_TOKEN not set; catalog refreshes on the weekly schedule (see opnsense-packages README)."
+            exit 0
+          fi
+          curl -fsSL -X POST \
+            -H "Authorization: Bearer $PACKAGES_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/hongkongkiwi-opnsense/opnsense-packages/dispatches \
+            -d '{"event_type":"pkg-published"}'
