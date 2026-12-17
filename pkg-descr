@@ -9,4 +9,4 @@ The plugin manages the service lifecycle and generates
 Extensions and trunks are administered through RustPBX's own
 web console (default http://<firewall>:8080/console/).
 
-WWW: https://github.com/hongkongkiwi-home/opnsense-os-rustpbx
+WWW: https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx

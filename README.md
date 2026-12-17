@@ -1,6 +1,6 @@
 # os-rustpbx — RustPBX for OPNsense
 
-[![CI](https://github.com/hongkongkiwi-home/opnsense-os-rustpbx/actions/workflows/ci.yml/badge.svg)](https://github.com/hongkongkiwi-home/opnsense-os-rustpbx/actions/workflows/ci.yml)
+[![CI](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/ci.yml/badge.svg)](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/ci.yml)
 
 An [OPNsense](https://opnsense.org) plugin that runs
 [RustPBX](https://github.com/restsend/rustpbx) — a lightweight SIP PBX
@@ -11,8 +11,8 @@ separate server.
 
 Package name: `os-rustpbx` (version `0.3.0`, plugin directory `net/rustpbx`
 inside [opnsense/plugins](https://github.com/opnsense/plugins)). Part of the
-[hongkongkiwi-home](https://github.com/hongkongkiwi-home) OPNsense plugin
-collection ([`opnsense-packages`](https://github.com/hongkongkiwi-home/opnsense-packages)).
+[hongkongkiwi-opnsense](https://github.com/hongkongkiwi-opnsense) OPNsense plugin
+collection ([`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages)).
 
 ## Features
 
@@ -50,10 +50,10 @@ collection ([`opnsense-packages`](https://github.com/hongkongkiwi-home/opnsense-
 > **Release status:** No `v*` release has been tagged yet (current `Makefile`
 > version: `0.3.0`). Until the first `v*` release is published, download the
 > prebuilt package and FreeBSD binary from
-> [GitHub Actions](https://github.com/hongkongkiwi-home/opnsense-os-rustpbx/actions/workflows/ci.yml)
+> [GitHub Actions](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/ci.yml)
 > artifacts or build them locally. Once a `v*` `.pkg` release is tagged,
 > `os-rustpbx` will automatically join the signed
-> [`opnsense-packages`](https://github.com/hongkongkiwi-home/opnsense-packages)
+> [`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages)
 > catalog and GitHub Release downloads will go live.
 
 ### 1. The rustpbx binary
@@ -66,12 +66,12 @@ and installs it to `/usr/local/bin/rustpbx`:
 
 ```sh
 # on the firewall, as root (once a v* release is published)
-fetch -o - https://raw.githubusercontent.com/hongkongkiwi-home/opnsense-os-rustpbx/main/install-binary.sh | sh -
+fetch -o - https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/main/install-binary.sh | sh -
 ```
 
 Until the first `v*` release is tagged, download the `rustpbx-freebsd14-amd64`
 artifact from
-[GitHub Actions](https://github.com/hongkongkiwi-home/opnsense-os-rustpbx/actions/workflows/ci.yml)
+[GitHub Actions](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/ci.yml)
 and install it to `/usr/local/bin/rustpbx` (`chmod 0755`), or build it
 yourself on FreeBSD 14.x (VM, jail, CI runner):
 
@@ -87,13 +87,13 @@ ssh root@<firewall> chmod 0755 /usr/local/bin/rustpbx
 #### Via `opnsense-packages` (once a `v*` release is published)
 
 `os-rustpbx` is registered in the unified signed
-[`opnsense-packages`](https://github.com/hongkongkiwi-home/opnsense-packages)
+[`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages)
 repository and will be available in its `pkg` catalog as soon as the first
 `v*` `.pkg` release is published. Configure the repository on your OPNsense
 firewall once:
 
 ```sh
-fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
+fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
 ```
 
 Once published to the catalog, install with:
@@ -105,7 +105,7 @@ pkg install os-rustpbx
 #### From CI artifacts or a local build (available now)
 
 Download `os-rustpbx-*.pkg` from the `os-rustpbx-package` artifact on
-[GitHub Actions](https://github.com/hongkongkiwi-home/opnsense-os-rustpbx/actions/workflows/ci.yml)
+[GitHub Actions](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/ci.yml)
 (or a GitHub Release once tagged) and install it with `pkg add os-rustpbx-*.pkg`,
 or build locally on FreeBSD using [`build.sh`](build.sh):
 
@@ -189,7 +189,7 @@ tags, and pull requests. It then builds the `os-rustpbx` `.pkg` and natively
 builds `rustpbx` (upstream tag `0.5.2`) inside FreeBSD 14.2 VMs
 (`vmactions/freebsd-vm`). On `v*` tags, CI attaches both artifacts (plus the
 binary's `.sha256` checksum) to the GitHub Release and dispatches a catalog
-refresh to [`opnsense-packages`](https://github.com/hongkongkiwi-home/opnsense-packages).
+refresh to [`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages).
 
 ## Roadmap
 
