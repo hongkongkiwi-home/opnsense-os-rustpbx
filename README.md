@@ -5,8 +5,8 @@
 **Managed [RustPBX](https://github.com/restsend/rustpbx) SIP PBX and WebRTC registrar plugin for OPNsense.**
 
 <p>
-  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/release.yml"><img src="https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/release.yml/badge.svg" alt="CI Status" /></a>
-  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/releases/latest"><img src="https://img.shields.io/github/v/release/hongkongkiwi-opnsense/opnsense-os-rustpbx?label=release" alt="Latest Release" /></a>
+  <a href="https://github.com/hongkongkiwi-selfhosted/opnsense-os-rustpbx/actions/workflows/release.yml"><img src="https://github.com/hongkongkiwi-selfhosted/opnsense-os-rustpbx/actions/workflows/release.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/hongkongkiwi-selfhosted/opnsense-os-rustpbx/releases/latest"><img src="https://img.shields.io/github/v/release/hongkongkiwi-selfhosted/opnsense-os-rustpbx?label=release" alt="Latest Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--2--Clause-blue.svg" alt="License: BSD-2-Clause" /></a>
   <img src="https://img.shields.io/badge/OPNsense-24%20%2F%2025%20%2F%2026-D94F00.svg" alt="OPNsense 24 / 25 / 26" />
   <img src="https://img.shields.io/badge/FreeBSD-14%20amd64-AB2B28.svg" alt="FreeBSD 14 amd64" />
@@ -33,8 +33,8 @@ separate server.
 
 Package name: `os-rustpbx` (version `0.3.0`, plugin directory `net/rustpbx`
 inside [opnsense/plugins](https://github.com/opnsense/plugins)). Part of the
-[hongkongkiwi-opnsense](https://github.com/hongkongkiwi-opnsense) OPNsense plugin
-collection ([`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages)).
+[hongkongkiwi-selfhosted](https://github.com/hongkongkiwi-selfhosted) OPNsense plugin
+collection ([`opnsense-packages`](https://github.com/hongkongkiwi-selfhosted/opnsense-packages)).
 
 ## Features
 
@@ -72,10 +72,10 @@ collection ([`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnse
 > **Release status:** No `v*` release has been tagged yet (current `Makefile`
 > version: `0.3.0`). Until the first `v*` release is published, download the
 > prebuilt package and FreeBSD binary from
-> [GitHub Actions](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/release.yml)
+> [GitHub Actions](https://github.com/hongkongkiwi-selfhosted/opnsense-os-rustpbx/actions/workflows/release.yml)
 > artifacts or build them locally. Once a `v*` `.pkg` release is tagged,
 > `os-rustpbx` will automatically join the signed
-> [`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages)
+> [`opnsense-packages`](https://github.com/hongkongkiwi-selfhosted/opnsense-packages)
 > catalog and GitHub Release downloads will go live.
 
 ### 1. The rustpbx binary
@@ -88,12 +88,12 @@ and installs it to `/usr/local/bin/rustpbx`:
 
 ```sh
 # on the firewall, as root (once a v* release is published)
-fetch -o - https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/main/install-binary.sh | sh -
+fetch -o - https://raw.githubusercontent.com/hongkongkiwi-selfhosted/opnsense-os-rustpbx/main/install-binary.sh | sh -
 ```
 
 Until the first `v*` release is tagged, download the `rustpbx-freebsd14-amd64`
 artifact from
-[GitHub Actions](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/release.yml)
+[GitHub Actions](https://github.com/hongkongkiwi-selfhosted/opnsense-os-rustpbx/actions/workflows/release.yml)
 and install it to `/usr/local/bin/rustpbx` (`chmod 0755`), or build it
 yourself on FreeBSD 14.x (VM, jail, CI runner):
 
@@ -109,13 +109,13 @@ ssh root@<firewall> chmod 0755 /usr/local/bin/rustpbx
 #### Via `opnsense-packages` (once a `v*` release is published)
 
 `os-rustpbx` is registered in the unified signed
-[`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages)
+[`opnsense-packages`](https://github.com/hongkongkiwi-selfhosted/opnsense-packages)
 repository and will be available in its `pkg` catalog as soon as the first
 `v*` `.pkg` release is published. Configure the repository on your OPNsense
 firewall once:
 
 ```sh
-fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
+fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
 ```
 
 Once published to the catalog, install with:
@@ -127,7 +127,7 @@ pkg install os-rustpbx
 #### From CI artifacts or a local build (available now)
 
 Download `os-rustpbx-*.pkg` from the `os-rustpbx-package` artifact on
-[GitHub Actions](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/actions/workflows/release.yml)
+[GitHub Actions](https://github.com/hongkongkiwi-selfhosted/opnsense-os-rustpbx/actions/workflows/release.yml)
 (or a GitHub Release once tagged) and install it with `pkg add os-rustpbx-*.pkg`,
 or build locally on FreeBSD using [`build.sh`](build.sh):
 
@@ -211,7 +211,7 @@ render tests ([`tests/render_test.py`](tests/render_test.py)) on pushes to
 and natively builds `rustpbx` (upstream tag `0.5.2`) inside FreeBSD 14.2 VMs
 (`vmactions/freebsd-vm`). On `v*` tags, CI publishes both artifacts (plus the
 binary's `.sha256` checksum) to the GitHub Release and dispatches a catalog
-refresh to [`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages).
+refresh to [`opnsense-packages`](https://github.com/hongkongkiwi-selfhosted/opnsense-packages).
 
 ## Roadmap
 
@@ -235,13 +235,17 @@ refresh to [`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsen
       and `install-binary.sh` wires it up in one step
 - [ ] Upstream PR to opnsense/plugins
 
+## TrueNAS / Docker
+
+Also packaged as a TrueNAS SCALE app in [`truenas-packages`](https://github.com/hongkongkiwi-selfhosted/truenas-packages/tree/main/apps/rustpbx), using the upstream `ghcr.io/restsend/rustpbx` image.
+
 ## Related OPNsense Plugins
 
-Part of the [`hongkongkiwi-opnsense`](https://github.com/hongkongkiwi-opnsense) OPNsense plugin collection:
+Part of the [`hongkongkiwi-selfhosted`](https://github.com/hongkongkiwi-selfhosted) OPNsense plugin collection:
 
-- **[`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages)** — Unified signed FreeBSD/OPNsense `pkg` repository.
-- **[`os-wechat-bridge`](https://github.com/hongkongkiwi-opnsense/opnsense-os-wechat-bridge)** — Always-on pure-Rust WeChat (iLink) bridge with REST + SSE API.
-- **[`os-authmonkey`](https://github.com/hongkongkiwi-opnsense/opnsense-os-authmonkey)** — Self-hosted identity provider, forward-auth SSO and OAuth 2.1 server for MCP clients.
+- **[`opnsense-packages`](https://github.com/hongkongkiwi-selfhosted/opnsense-packages)** — Unified signed FreeBSD/OPNsense `pkg` repository.
+- **[`os-wechat-bridge`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-wechat-bridge)** — Always-on pure-Rust WeChat (iLink) bridge with REST + SSE API.
+- **[`os-authmonkey`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-authmonkey)** — Self-hosted identity provider, forward-auth SSO and OAuth 2.1 server for MCP clients.
 
 ## License
 

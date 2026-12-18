@@ -7,5 +7,5 @@ PLUGIN_MAINTAINER=	hongkongkiwi
 # /usr/local/bin/rustpbx (see README.md); the plugin then manages
 # configuration, service control and updates via the OPNsense GUI.
 PLUGIN_TIER=		3
-PLUGIN_WWW=		https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx
+PLUGIN_WWW=		https://github.com/hongkongkiwi-selfhosted/opnsense-os-rustpbx
 .include "../../Mk/plugins.mk"

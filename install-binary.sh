@@ -6,7 +6,7 @@
 #   sh install-binary.sh v0.2.0     # a specific tag
 set -e
 
-REPO="hongkongkiwi-opnsense/opnsense-os-rustpbx"
+REPO="hongkongkiwi-selfhosted/opnsense-os-rustpbx"
 ASSET="rustpbx-freebsd14-amd64"
 
 if [ "$1" = "" ] || [ "$1" = "latest" ]; then

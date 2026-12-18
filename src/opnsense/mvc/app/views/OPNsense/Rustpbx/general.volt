@@ -166,7 +166,7 @@
         // prominent banner for states that need action
         if (status === 'binary-missing') {
             $('#warnBanner').removeClass('hidden').html(
-                '{{ lang._('The rustpbx binary is not installed. Download it with:') }} <code>fetch -o - https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-rustpbx/main/install-binary.sh | sh -</code>'
+                '{{ lang._('The rustpbx binary is not installed. Download it with:') }} <code>fetch -o - https://raw.githubusercontent.com/hongkongkiwi-selfhosted/opnsense-os-rustpbx/main/install-binary.sh | sh -</code>'
             );
         } else {
             $('#warnBanner').addClass('hidden');
