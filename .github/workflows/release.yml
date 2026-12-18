@@ -126,17 +126,19 @@ jobs:
         uses: vmactions/freebsd-vm@v1
         with:
           release: "14.2"
+          mem: 8192
+          cpu: 4
           usesh: true
           prepare: |
             pkg install -y git rust
           run: |
-            # cargo linking OOMs the default VM; add swap and limit parallelism
+            # cargo linking OOMs smaller VMs; add swap, disable LTO, limit parallelism
             dd if=/dev/zero of=/usr/swap0 bs=1m count=6144 || true
             chmod 0600 /usr/swap0 || true
             swapon /usr/swap0 || true
             git clone --depth 1 --branch 0.5.2 --recurse-submodules https://github.com/restsend/rustpbx /tmp/rustpbx
             cd /tmp/rustpbx
-            cargo build --release -j 2
+            CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 cargo build --release -j 2
             mkdir -p "$GITHUB_WORKSPACE/dist"
             cp target/release/rustpbx "$GITHUB_WORKSPACE/dist/rustpbx-freebsd14-amd64"
             sha256 -r "$GITHUB_WORKSPACE/dist/rustpbx-freebsd14-amd64" > "$GITHUB_WORKSPACE/dist/rustpbx-freebsd14-amd64.sha256"
